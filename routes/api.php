@@ -4,6 +4,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\VehicleLogController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\SmsController;
+use App\Http\Controllers\VoiceController;
 
 
 /*
@@ -19,6 +21,9 @@ use App\Http\Controllers\AuthController;
 
 // Public auth routes
 Route::post('/login', [AuthController::class, 'login']);
+Route::post('/sms/send-one', [SmsController::class, 'sendOne']);
+Route::get('/sms/balance', [SmsController::class, 'getBalance']);
+Route::post('/voice/call', [VoiceController::class, 'makeCall']);
 
 // Protected routes (require authentication)
 Route::middleware('auth:sanctum')->group(function () {
